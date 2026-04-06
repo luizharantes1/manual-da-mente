@@ -1,0 +1,144 @@
+/*
+ * NavBar.module.css — Estilos da Navegação Inferior
+ *
+ * Design inspirado em apps iOS/Android:
+ * - Fundo semi-transparente com blur (frosted glass)
+ * - Indicador da aba ativa com animação suave
+ * - Badge numérico no ícone de favoritos
+ */
+
+.nav {
+  /* Fixado na parte inferior da viewport */
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+
+  /* Fundo com efeito vidro fosco (frosted glass) */
+  background: rgba(13, 17, 23, 0.92);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+
+  border-top: 0.5px solid var(--border-subtle);
+
+  /* Layout horizontal com itens distribuídos igualmente */
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+
+  /* Padding extra no bottom para respeitar a barra de home do iPhone */
+  padding: 0 12px;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+
+  z-index: 100;
+}
+
+.tab {
+  /* Cada aba é um botão com layout vertical */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  min-width: 64px;
+  padding: 6px 12px;
+  border-radius: var(--radius-lg);
+
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  cursor: pointer;
+  position: relative;
+
+  transition: color var(--t-fast), background var(--t-fast);
+}
+
+.tab:hover {
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Aba ativa: cor de destaque */
+.tab.ativo {
+  color: var(--accent-secondary);
+}
+
+/* Wrapper do ícone — relativo para posicionar o badge */
+.iconWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.icon {
+  display: flex;
+  transition: transform var(--t-mid);
+  color: inherit;
+}
+
+/* Escala leve no ícone ativo */
+.iconAtivo {
+  transform: scale(1.1);
+}
+
+.label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+/* Badge numérico — aparece sobre o ícone */
+.badge {
+  position: absolute;
+  top: -7px;
+  right: -9px;
+  background: #ec4899;   /* Rosa vibrante — contrasta com o tema escuro */
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  font-family: var(--font-body);
+  min-width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border: 1.5px solid var(--bg-base);  /* Borda que "recorta" no fundo */
+}
+
+/* Animação pop quando o badge aparece ou muda */
+.badgeAnima {
+  animation: badgePop 0.4s var(--ease-spring) both;
+}
+
+/* Indicador da aba ativa — pequena barra abaixo do ícone */
+.indicador {
+  position: absolute;
+  bottom: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 2px;
+  background: var(--accent-primary);
+  border-radius: var(--radius-full);
+  animation: scaleIn 200ms var(--ease-spring) both;
+}
+
+/* Em desktop: centraliza a nav como a página */
+@media (min-width: 768px) {
+  .nav {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: var(--max-width);
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    border-left: 0.5px solid var(--border-subtle);
+    border-right: 0.5px solid var(--border-subtle);
+  }
+}

@@ -1,0 +1,338 @@
+/*
+ * ============================================================
+ * Home.module.css — Estilos da Página Inicial
+ * ============================================================
+ * A Home é a vitrine do app. Todo o design aqui tem
+ * um propósito: manter o usuário engajado e curioso.
+ *
+ * Filosofia de design aplicada:
+ * - Hierarquia visual clara (o card domina a tela)
+ * - Cor dinâmica por categoria (--cat-color) cria variedade
+ * - Animações funcionais (não decorativas) — comunicam ação
+ * - Espaçamento generoso = leitura confortável = mais tempo no app
+ * ============================================================
+ */
+
+/* ============ LAYOUT DA PÁGINA ============ */
+.pagina {
+  padding: 0 var(--page-px);
+  padding-bottom: calc(var(--nav-height) + 28px);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  min-height: 100dvh;
+}
+
+/* ============ CABEÇALHO ============ */
+.cabecalho {
+  padding: 32px 0 10px;
+  animation: fadeUp 0.5s both;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 5px;
+}
+
+.logoIcone {
+  color: var(--accent-secondary);
+  flex-shrink: 0;
+}
+
+.logoTexto {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+}
+
+.dataHoje {
+  font-size: 12px;
+  color: var(--text-muted);
+  /* Capitaliza a primeira letra do dia da semana */
+  text-transform: capitalize;
+  padding-left: 31px; /* Alinha com o texto do logo (após o ícone) */
+}
+
+/* ============ LABEL DO TIPO DE CONCEITO ============ */
+.labelTipo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 22px 0 12px;
+  animation: fadeUp 0.5s 80ms both;
+  height: 20px;  /* Altura fixa evita o layout "pular" entre os dois estados */
+}
+
+/* Ponto verde pulsante — indica "ao vivo" / hoje */
+.dotVivo {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  flex-shrink: 0;
+  animation: pulseDot 2.5s ease-in-out infinite;
+}
+
+/* Contador discreto quando não é o conceito do dia */
+.labelContador {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+/* ============ CARD PRINCIPAL ============ */
+/*
+ * O card usa a variável --cat-color (definida inline no JSX)
+ * para colorir elementos específicos sem precisar de lógica no CSS.
+ * Isso é o poder das CSS Custom Properties!
+ */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--t-mid), transform var(--t-mid);
+  animation: fadeUp 0.5s 140ms both;
+}
+
+.card:hover {
+  border-color: color-mix(in srgb, var(--cat-color) 22%, transparent);
+  transform: translateY(-1px);
+}
+
+.card:active { transform: scale(0.995); }
+
+/* ---- Animações de transição entre conceitos ---- */
+
+/* O card atual SAINDO: move para cima e desaparece */
+.cardSaindo {
+  animation: slideOutUp 180ms ease forwards !important;
+}
+
+/* O novo conceito ENTRANDO: vem de baixo e aparece */
+.cardEntrando {
+  animation: slideInUp 380ms var(--ease-spring) forwards !important;
+}
+
+/* Linha colorida no topo — cor da categoria */
+.cardLinhaTop {
+  height: 2.5px;
+  background: var(--cat-color);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+/* Corpo do card com padding */
+.cardTopo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-top: 18px;
+  margin-bottom: 14px;
+}
+
+.cardEmoji {
+  font-size: 44px;
+  line-height: 1;
+  /* Impede que o emoji quebre em múltiplas linhas */
+  white-space: nowrap;
+}
+
+/* Wrapper com o padding do card */
+.cardCorpo {
+  padding: 0 20px 20px;
+}
+
+/* Título do conceito — fonte display para impacto visual */
+.cardTitulo {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin: 12px 0 10px;
+}
+
+.cardDescricao {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  margin-bottom: 20px;
+}
+
+/* ---- Preview do Exemplo ---- */
+/*
+ * Esta caixa serve como "gancho" — mostra o início do exemplo
+ * para despertar curiosidade e fazer o usuário abrir o detalhe.
+ */
+.previewExemplo {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  margin-bottom: 18px;
+
+}
+
+.previewLabel {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 7px;
+}
+
+.previewTexto {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  /* Limita a 3 linhas — o restante fica no detalhe */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---- Botão "Ver detalhes" ---- */
+.btnVerDetalhes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  margin: 0 0 4px;
+  padding: 11px 0;
+  border-radius: var(--radius-full);
+  font-size: 13.5px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all var(--t-mid);
+  color: var(--accent-secondary);
+  background: var(--accent-subtle);
+  border: 1px solid var(--border-accent);
+}
+
+.btnVerDetalhes:hover {
+  background: color-mix(in srgb, var(--accent-primary) 18%, transparent);
+  border-color: color-mix(in srgb, var(--accent-primary) 50%, transparent);
+}
+
+.btnVerDetalhes:active { transform: scale(0.98); }
+
+/* ---- Brilho decorativo ---- */
+/*
+ * Círculo de luz no canto inferior direito.
+ * Cria sensação de profundidade sem pesar o design.
+ * pointer-events: none = não interfere nos cliques.
+ */
+.brilho {
+  position: absolute;
+  bottom: -80px;
+  right: -80px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--cat-color) 12%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* ============ BOTÃO PRÓXIMO ============ */
+.btnProximo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 13px;
+  margin-top: 10px;
+  border-radius: var(--radius-full);
+  font-size: 13.5px;
+  font-weight: 500;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all var(--t-mid);
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid var(--border-default);
+  animation: fadeUp 0.5s 220ms both;
+}
+
+.btnProximo:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-tertiary);
+  background: var(--accent-subtle);
+}
+
+.btnProximo:active { transform: scale(0.98); }
+
+/* Desabilitado durante animação de transição */
+.btnProximo:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* O ícone girando — feedback visual ao clicar */
+.iconeProximo {
+  flex-shrink: 0;
+  transition: transform 0.5s var(--ease-spring);
+}
+
+.iconeGirando {
+  animation: spinOnce 0.5s var(--ease-spring) forwards;
+}
+
+/* ============ DOTS DE PROGRESSO ============ */
+.dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 18px;
+  padding: 0 12px;
+  flex-wrap: wrap;
+  animation: fadeUp 0.5s 280ms both;
+}
+
+/* Dot inativo: pequeno e discreto */
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: var(--border-strong);
+  cursor: pointer;
+  transition: all var(--t-mid);
+  border: none;
+  padding: 0;
+}
+
+.dot:hover {
+  background: var(--text-muted);
+  transform: scale(1.2);
+}
+
+/* Dot ativo: mais largo (pill shape) com cor de destaque */
+.dotAtivo {
+  background: var(--accent-primary);
+  width: 18px;
+  border-radius: var(--radius-full);
+}

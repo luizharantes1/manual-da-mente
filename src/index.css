@@ -1,0 +1,251 @@
+/*
+ * ============================================================
+ * index.css — Design System Global
+ * ============================================================
+ * Este arquivo é o "alicerce" visual de todo o projeto.
+ * Aqui definimos variáveis CSS (tokens de design) que são
+ * usadas em todos os componentes.
+ *
+ * Por que usar variáveis CSS?
+ * - Consistência: um único lugar para mudar uma cor
+ * - Manutenção: fácil de atualizar o tema inteiro
+ * - Legibilidade: nomes semânticos como --text-primary
+ *   são muito mais claros do que "#f0f4ff"
+ * ============================================================
+ */
+
+/* Reset básico: remove margens e paddings padrão do navegador */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================================
+ * TOKENS DE DESIGN (Variáveis CSS)
+ * Pense nestes como "peças de LEGO" do design.
+ * Ao invés de repetir cores e medidas no código,
+ * usamos esses nomes descritivos.
+ * ============================================================ */
+:root {
+  /* --- Paleta de Fundo (do mais escuro ao mais claro) --- */
+  --bg-base:     #07090f;  /* Fundo principal da página */
+  --bg-surface:  #0d1117;  /* Superfícies como cards e modais */
+  --bg-elevated: #131920;  /* Elementos elevados acima da superfície */
+  --bg-card:     #161d28;  /* Cards de conteúdo */
+  --bg-hover:    #1c2535;  /* Estado de hover em elementos interativos */
+  --bg-input:    #111827;  /* Campos de texto e inputs */
+
+  /* --- Cor de Destaque (Roxo/Índigo) ---
+   * É a cor principal do app. Usada em botões, links e destaques.
+   * Inspirada em apps como Linear e Vercel. */
+  --accent-primary:   #6d5ffc;   /* Botões e elementos principais */
+  --accent-secondary: #9b8ffd;   /* Textos e ícones em destaque */
+  --accent-tertiary:  #c4baff;   /* Detalhes sutis */
+  --accent-glow:      rgba(109, 95, 252, 0.2);  /* Brilho/glow */
+  --accent-subtle:    rgba(109, 95, 252, 0.1);  /* Backgrounds sutis */
+
+  /* --- Hierarquia de Texto ---
+   * Usamos 3 níveis para criar hierarquia visual clara:
+   * primary → leitura principal, secondary → apoio, muted → detalhes */
+  --text-primary:   #eef2ff;  /* Títulos e textos principais */
+  --text-secondary: #7c8db5;  /* Descrições e textos de apoio */
+  --text-muted:     #3d4f6b;  /* Timestamps, labels, detalhes menores */
+  --text-accent:    #9b8ffd;  /* Links e textos em destaque */
+  --text-inverse:   #07090f;  /* Texto sobre fundo claro (ex: botão primário) */
+
+  /* --- Bordas ---
+   * Bordas sutis criam profundidade sem poluir visualmente */
+  --border-subtle:  rgba(255, 255, 255, 0.05);  /* Separadores muito sutis */
+  --border-default: rgba(255, 255, 255, 0.08);  /* Bordas de cards */
+  --border-strong:  rgba(255, 255, 255, 0.14);  /* Bordas em hover/focus */
+  --border-accent:  rgba(109, 95, 252, 0.35);   /* Bordas com cor de destaque */
+
+  /* --- Cores por Categoria ---
+   * Cada categoria tem sua própria cor, criando identidade visual.
+   * Essas cores são usadas nos badges e acentos dos cards. */
+  --cat-vieses:        #f59e0b;  /* Amarelo-âmbar para Vieses Cognitivos */
+  --cat-habitos:       #10b981;  /* Verde esmeralda para Hábitos */
+  --cat-produtividade: #3b82f6;  /* Azul para Produtividade */
+  --cat-comportamento: #ec4899;  /* Rosa para Comportamento */
+
+  /* --- Raios de Borda (Border Radius) ---
+   * Valores consistentes criam harmonia visual.
+   * Apps modernos (iOS, Material) usam bordas arredondadas. */
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   16px;
+  --radius-xl:   22px;
+  --radius-2xl:  28px;
+  --radius-full: 9999px;  /* Completamente arredondado (pílulas) */
+
+  /* --- Tipografia ---
+   * Syne: fonte display com personalidade — usada em títulos.
+   * DM Sans: fonte corpo moderna e legível — usada em textos. */
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  /* --- Layout ---
+   * max-width limita a largura em desktop para manter o layout mobile-first */
+  --nav-height: 68px;
+  --max-width:  480px;
+  --page-px:    20px;   /* Padding horizontal das páginas */
+
+  /* --- Transições ---
+   * Velocidades de animação padronizadas.
+   * fast → feedback imediato (hover)
+   * mid → transições de estado
+   * slow → animações de entrada/saída */
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);  /* Efeito "mola" suave */
+  --t-fast:      150ms ease;
+  --t-mid:       220ms ease;
+  --t-slow:      400ms var(--ease-spring);
+
+  /* --- Sombras ---
+   * Sombras sutis criam sensação de profundidade/elevação */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.5), 0 2px 6px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.6), 0 4px 12px rgba(0,0,0,0.4);
+}
+
+/* Em telas maiores, aumentamos a largura máxima */
+@media (min-width: 768px) {
+  :root { --max-width: 560px; }
+}
+
+/* ============================================================
+ * ESTILOS BASE
+ * Estilos aplicados globalmente a elementos HTML.
+ * ============================================================ */
+
+html {
+  font-size: 16px;
+  /* Evita que o navegador aumente fontes automaticamente em mobile */
+  -webkit-text-size-adjust: 100%;
+  /* Suaviza a rolagem */
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  min-height: 100dvh;        /* dvh = Dynamic Viewport Height (respeita barra do mobile) */
+  overflow-x: hidden;        /* Evita scroll horizontal acidental */
+  /* Suaviza as fontes no macOS/iOS */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* O div raiz do React ocupa a tela inteira */
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Remove estilo padrão dos botões (cada componente define seu próprio) */
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  /* Evita seleção acidental de texto ao clicar rápido */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input { font-family: var(--font-body); }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; }
+
+/* ============================================================
+ * SCROLLBAR PERSONALIZADA
+ * Scrollbar fina e discreta, combinando com o tema dark.
+ * Só funciona em Webkit (Chrome, Safari).
+ * ============================================================ */
+::-webkit-scrollbar       { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+
+/* Seleção de texto com cor do tema */
+::selection {
+  background: var(--accent-subtle);
+  color: var(--accent-tertiary);
+}
+
+/* ============================================================
+ * ANIMAÇÕES GLOBAIS
+ * Definidas aqui para serem reutilizadas em qualquer componente.
+ *
+ * Como usar: animation: fadeUp 0.5s both;
+ * O "both" mantém o estado final da animação.
+ * ============================================================ */
+
+/* Entrada de baixo para cima — usada em cards e elementos de lista */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Simples fade in — overlays e modais */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Escala + fade — notificações e tooltips */
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Deslizar de baixo para cima — bottom sheets */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(100%); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Saída para cima — transição entre conceitos */
+@keyframes slideOutUp {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(-16px) scale(0.97); }
+}
+
+/* Entrada de baixo — conceito novo chegando */
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Pulsar — indicador "ao vivo" do conceito do dia */
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); opacity: 1; }
+  50%       { box-shadow: 0 0 0 8px transparent; opacity: 0.7; }
+}
+
+/* Coração batendo — ao salvar favorito */
+@keyframes heartPop {
+  0%   { transform: scale(1); }
+  25%  { transform: scale(1.45); }
+  50%  { transform: scale(1); }
+  75%  { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* Rotação completa — ícone do botão "próximo" */
+@keyframes spinOnce {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Entrada do número do badge da NavBar */
+@keyframes badgePop {
+  0%   { transform: scale(0); }
+  70%  { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}

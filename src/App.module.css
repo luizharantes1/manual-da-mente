@@ -1,0 +1,35 @@
+/*
+ * App.module.css — Layout Base do App
+ *
+ * CSS Modules: cada arquivo .module.css gera nomes de classes únicos.
+ * Isso evita conflitos de nomes entre componentes diferentes.
+ * Ex: styles.main no App não conflita com styles.main na Home.
+ */
+
+.app {
+  min-height: 100dvh;  /* Ocupa toda a altura da tela */
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/*
+ * Animação de entrada ao trocar de página.
+ * O key={pagina} no App.jsx faz este componente ser recriado,
+ * disparando a animação a cada navegação.
+ */
+.main {
+  flex: 1;
+  animation: pageEnter 300ms var(--ease-spring) both;
+}
+
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Em desktop, centraliza o conteúdo como se fosse um celular */
+@media (min-width: 768px) {
+  .app  { align-items: center; }
+  .main { width: 100%; max-width: var(--max-width); }
+}

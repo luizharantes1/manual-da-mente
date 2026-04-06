@@ -1,0 +1,42 @@
+/*
+ * CategoriaTag.module.css
+ *
+ * color-mix() é uma função CSS moderna que mistura duas cores.
+ * Usamos ela para criar backgrounds e bordas baseados na cor da categoria,
+ * sem precisar definir manualmente cada variante.
+ *
+ * Ex: color-mix(in srgb, #f59e0b 15%, transparent)
+ * → Cria um amarelo muito claro/transparente para o background
+ */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-body);
+  font-weight: 600;
+  border-radius: var(--radius-full);
+
+  /* Texto na cor da categoria */
+  color: var(--tag-color);
+
+  /* Background: 10% da cor da categoria + transparente */
+  background: color-mix(in srgb, var(--tag-color) 10%, transparent);
+
+  /* Borda: 20% da cor da categoria */
+  border: 1px solid color-mix(in srgb, var(--tag-color) 20%, transparent);
+
+  white-space: nowrap;  /* Nunca quebra linha */
+  letter-spacing: 0.01em;
+}
+
+/* Tamanho pequeno — padrão nos cards */
+.sm {
+  font-size: 11px;
+  padding: 3px 9px;
+}
+
+/* Tamanho médio — no detalhe do conceito */
+.md {
+  font-size: 12px;
+  padding: 4px 12px;
+}

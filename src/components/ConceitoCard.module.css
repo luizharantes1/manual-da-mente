@@ -1,0 +1,102 @@
+/*
+ * ConceitoCard.module.css
+ *
+ * O card usa uma linha colorida no topo para indicar a categoria,
+ * em vez de colorir o card inteiro (que seria pesado visualmente).
+ * Essa abordagem é usada em apps como Linear e Notion.
+ */
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--t-mid), border-color var(--t-mid), background var(--t-mid);
+  /* Cada card entra com um leve atraso (definido inline no JSX) */
+  animation: fadeUp 0.5s both;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--cat-color) 25%, transparent);
+  background: var(--bg-hover);
+}
+
+.card:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* Linha colorida no topo — identificador visual da categoria */
+.topLine {
+  height: 2px;
+  background: var(--cat-color);
+  /* Começa com 30% de opacidade e vai a 100% no hover */
+  opacity: 0.35;
+  transition: opacity var(--t-mid);
+}
+
+.card:hover .topLine {
+  opacity: 1;
+}
+
+/* Conteúdo do card */
+.corpo {
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+.emoji {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.titulo {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin: 2px 0;
+}
+
+.descricao {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  /* Limita a 2 linhas com reticências — sem JavaScript! */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rodape {
+  padding-top: 4px;
+  border-top: 1px solid var(--border-subtle);
+  margin-top: 4px;
+}
+
+.verMais {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color var(--t-fast);
+}
+
+.card:hover .verMais {
+  color: var(--accent-secondary);
+}

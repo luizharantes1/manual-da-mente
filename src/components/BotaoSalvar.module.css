@@ -1,0 +1,72 @@
+/*
+ * BotaoSalvar.module.css
+ *
+ * Dois modos:
+ * 1. 'default': botão com ícone + texto "Salvar / Salvo"
+ * 2. 'icon':    somente o ícone de coração (nos cards da Biblioteca)
+ *
+ * Estados:
+ * - Normal: borda sutil, texto cinza
+ * - Salvo:    borda rosa, texto rosa
+ * - Animando: coração executa heartPop
+ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all var(--t-mid);
+  border: 1px solid var(--border-default);
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.btn:active { transform: scale(0.96); }
+
+/* Estado salvo — rosa */
+.salvo {
+  background: rgba(236, 72, 153, 0.1);
+  border-color: rgba(236, 72, 153, 0.28);
+  color: #f9a8d4;
+}
+
+.salvo:hover {
+  background: rgba(236, 72, 153, 0.16);
+  border-color: rgba(236, 72, 153, 0.45);
+  color: #fce7f3;
+}
+
+/* Variante icon — só o coração, sem texto */
+.iconVariant {
+  padding: 7px;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  justify-content: center;
+}
+
+/* O SVG do coração */
+.iconeCoracao {
+  display: block;
+  flex-shrink: 0;
+  transition: transform var(--t-fast);
+}
+
+/* Animação do coração ao clicar */
+.animando .iconeCoracao {
+  animation: heartPop 0.6s var(--ease-spring) forwards;
+}
+
+.label { line-height: 1; }

@@ -1,0 +1,176 @@
+/*
+ * DetalheConceito.module.css — Bottom Sheet
+ *
+ * Padrão "bottom sheet": painel que sobe de baixo como em apps iOS.
+ * O overlay escurece o fundo e o painel branco/dark sobe com animação.
+ */
+
+/* ============ OVERLAY ============ */
+.overlay {
+  /* Cobre a tela inteira, sobre tudo */
+  position: fixed;
+  inset: 0;   /* Equivale a: top:0 right:0 bottom:0 left:0 */
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 200;
+
+  /* Alinha o painel na parte inferior */
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  animation: fadeIn 200ms ease;
+}
+
+/* ============ PAINEL ============ */
+.sheet {
+  background: var(--bg-surface);
+  border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+  border: 0.5px solid var(--border-default);
+  border-bottom: none;
+
+  width: 100%;
+  max-width: var(--max-width);
+  /* Limita altura para sempre caber na tela */
+  max-height: 93dvh;
+  overflow-y: auto;
+
+  /* Barra colorida no topo — identifica a categoria */
+  border-top: 2.5px solid var(--cat-color);
+
+  /* Animação de entrada: sobe de baixo */
+  animation: slideUp 380ms var(--ease-spring);
+
+  /* Sombra para destacar do overlay */
+  box-shadow: var(--shadow-lg);
+}
+
+/* ============ ELEMENTOS INTERNOS ============ */
+
+/* Alça — "puxador" visual */
+.alca {
+  width: 32px;
+  height: 3.5px;
+  background: var(--border-strong);
+  border-radius: var(--radius-full);
+  margin: 10px auto 0;
+}
+
+/* Cabeçalho do modal */
+.cabecalho {
+  padding: 20px 22px 22px;
+  border-bottom: 0.5px solid var(--border-subtle);
+}
+
+/* Linha de ações: fechar + salvar */
+.acoes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+/* Botão X de fechar */
+.btnFechar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--t-fast);
+}
+
+.btnFechar:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+/* Container do emoji */
+.emojiContainer {
+  width: 58px;
+  height: 58px;
+  border-radius: var(--radius-lg);
+  /* Background levemente colorido com a cor da categoria */
+  background: color-mix(in srgb, var(--cat-color) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cat-color) 20%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.emoji { font-size: 28px; }
+
+/* Título principal */
+.titulo {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 10px 0 10px;
+}
+
+.descricao {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+/* ============ SEÇÕES DE CONTEÚDO ============ */
+
+.conteudo {
+  padding: 20px 22px;
+  padding-bottom: 40px;  /* Espaço extra no final para conforto */
+}
+
+.secao {
+  padding: 4px 0;
+}
+
+/* Título da seção — com ícone SVG */
+.secaoTitulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+}
+
+/* Ícone ao lado do título da seção */
+.secaoIcone {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-secondary);
+  flex-shrink: 0;
+}
+
+.secaoTexto {
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* Linha divisória entre as seções */
+.divisor {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 18px 0;
+}
