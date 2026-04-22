@@ -161,50 +161,52 @@ export default function Home({ isFavorito, onToggleFavorito }) {
         {/* Linha de cor no topo — muda com a categoria */}
         <div className={styles.cardLinhaTop} aria-hidden="true" />
 
-        {/* Topo do card: emoji + botão salvar */}
-        <div className={styles.cardTopo}>
-          <span className={styles.cardEmoji} aria-hidden="true">
-            {conceito.emoji}
-          </span>
-          <BotaoSalvar
-            salvo={isFavorito(conceito.id)}
-            onToggle={() => onToggleFavorito(conceito.id)}
-            variant="default"
-          />
-        </div>
-
-        {/* Badge de categoria */}
-        <div style={{paddingLeft: "20px"}}><CategoriaTag categoria={conceito.categoria} size="sm" /></div>
-
-        {/* Título e descrição */}
-        <h1 className={styles.cardTitulo}>{conceito.titulo}</h1>
-        <p className={styles.cardDescricao}>{conceito.descricao}</p>
-
-        {/* Preview do exemplo — "gancho" para abrir o detalhe */}
-        <div className={styles.previewExemplo}>
-          <div className={styles.previewLabel}>
-            <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true">
-              <circle cx="5.5" cy="5.5" r="4.5" stroke="currentColor" strokeWidth="1.2"/>
-              <path d="M5.5 3.5v3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/>
-              <circle cx="5.5" cy="8" r="0.6" fill="currentColor"/>
-            </svg>
-            Exemplo
+        <div className={styles.cardCorpo}>
+          {/* Topo do card: emoji + botão salvar */}
+          <div className={styles.cardTopo}>
+            <span className={styles.cardEmoji} aria-hidden="true">
+              {conceito.emoji}
+            </span>
+            <BotaoSalvar
+              salvo={isFavorito(conceito.id)}
+              onToggle={() => onToggleFavorito(conceito.id)}
+              variant="default"
+            />
           </div>
-          <p className={styles.previewTexto}>{conceito.exemplo}</p>
-        </div>
 
-        {/* Botão interno: chama a ação de abrir o detalhe completo */}
-        <button
-          className={styles.btnVerDetalhes}
-          onClick={e => { e.stopPropagation(); setConceitoDetalhe(conceito); }}
-          aria-label="Ver detalhes completos do conceito"
-        >
-          Ver aplicação completa
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-            <path d="M3 11L11 3M4.5 3H11v6.5"
-                  stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-        </button>
+          {/* Badge de categoria */}
+          <CategoriaTag categoria={conceito.categoria} size="sm" />
+
+          {/* Título e descrição */}
+          <h1 className={styles.cardTitulo}>{conceito.titulo}</h1>
+          <p className={styles.cardDescricao}>{conceito.descricao}</p>
+
+          {/* Preview do exemplo — "gancho" para abrir o detalhe */}
+          <div className={styles.previewExemplo}>
+            <div className={styles.previewLabel}>
+              <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true">
+                <circle cx="5.5" cy="5.5" r="4.5" stroke="currentColor" strokeWidth="1.2"/>
+                <path d="M5.5 3.5v3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/>
+                <circle cx="5.5" cy="8" r="0.6" fill="currentColor"/>
+              </svg>
+              Exemplo
+            </div>
+            <p className={styles.previewTexto}>{conceito.exemplo}</p>
+          </div>
+
+          {/* Botão interno: chama a ação de abrir o detalhe completo */}
+          <button
+            className={styles.btnVerDetalhes}
+            onClick={e => { e.stopPropagation(); setConceitoDetalhe(conceito); }}
+            aria-label="Ver detalhes completos do conceito"
+          >
+            Ver aplicação completa
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3 11L11 3M4.5 3H11v6.5"
+                    stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </button>
+        </div>
 
         {/* Brilho decorativo no canto inferior direito */}
         <div className={styles.brilho} aria-hidden="true" />
