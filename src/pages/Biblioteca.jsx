@@ -180,8 +180,10 @@ export default function Biblioteca({ isFavorito, onToggleFavorito }) {
 
       ) : (
 
-        /* Lista normal com os cards filtrados */
-        <div className={styles.lista}>
+        /* Lista normal com os cards filtrados.
+         * key={categoriaAtiva} força remontagem e re-dispara a animação cascata
+         * ao trocar de categoria (busca não remonta para não interromper a digitação). */
+        <div className={styles.lista} key={categoriaAtiva}>
           {conceitosFiltrados.map((conceito, indice) => (
             /*
              * O wrapper com animationDelay cria o efeito "cascata":
