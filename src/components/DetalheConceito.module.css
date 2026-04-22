@@ -61,12 +61,39 @@
   border-bottom: 0.5px solid var(--border-subtle);
 }
 
-/* Linha de ações: fechar + salvar */
+/* Linha de ações: fechar + [compartilhar + salvar] */
 .acoes {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 22px;
+}
+
+.acoesDir {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Botão de compartilhar — ícone compacto alinhado ao BotaoSalvar */
+.btnCompartilhar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--t-fast);
+}
+
+.btnCompartilhar:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
 }
 
 /* Botão X de fechar */

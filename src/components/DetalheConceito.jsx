@@ -24,7 +24,7 @@
  * ============================================================
  */
 
-import { useEffect } from 'react';
+import { useEffect, useCallback } from 'react';
 import styles from './DetalheConceito.module.css';
 import CategoriaTag from './CategoriaTag';
 import BotaoSalvar from './BotaoSalvar';
@@ -67,6 +67,19 @@ export default function DetalheConceito({ conceito, onFechar, isFavorito, onTogg
 
   const corCategoria = getCategoriaColor(conceito.categoria);
 
+  const compartilhar = useCallback(async () => {
+    const texto = `"${conceito.titulo}" — ${conceito.descricao}\n\nVia Manual da Mente`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: conceito.titulo, text: texto });
+      } catch {
+        // usuário cancelou — sem ação
+      }
+    } else {
+      await navigator.clipboard.writeText(texto);
+    }
+  }, [conceito]);
+
   return (
     /*
      * Overlay escuro — cobre a tela atrás do modal.
@@ -94,7 +107,7 @@ export default function DetalheConceito({ conceito, onFechar, isFavorito, onTogg
 
         {/* ===== Cabeçalho ===== */}
         <div className={styles.cabecalho}>
-          {/* Linha com botão fechar + botão salvar */}
+          {/* Linha com botão fechar + botão compartilhar + botão salvar */}
           <div className={styles.acoes}>
             <button
               className={styles.btnFechar}
@@ -107,11 +120,26 @@ export default function DetalheConceito({ conceito, onFechar, isFavorito, onTogg
               </svg>
             </button>
 
-            <BotaoSalvar
-              salvo={isFavorito}
-              onToggle={() => onToggleFavorito(conceito.id)}
-              variant="default"
-            />
+            <div className={styles.acoesDir}>
+              <button
+                className={styles.btnCompartilhar}
+                onClick={compartilhar}
+                aria-label="Compartilhar conceito"
+              >
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <circle cx="11" cy="2.5" r="1.5" stroke="currentColor" strokeWidth="1.3"/>
+                  <circle cx="11" cy="11.5" r="1.5" stroke="currentColor" strokeWidth="1.3"/>
+                  <circle cx="3" cy="7" r="1.5" stroke="currentColor" strokeWidth="1.3"/>
+                  <path d="M4.4 6.2l5.2-3M4.4 7.8l5.2 3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
+                </svg>
+              </button>
+
+              <BotaoSalvar
+                salvo={isFavorito}
+                onToggle={() => onToggleFavorito(conceito.id)}
+                variant="default"
+              />
+            </div>
           </div>
 
           {/* Emoji em destaque */}
