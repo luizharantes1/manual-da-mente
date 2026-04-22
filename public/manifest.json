@@ -1,0 +1,20 @@
+{
+  "name": "Manual da Mente",
+  "short_name": "Manual",
+  "description": "Aprenda psicologia, comportamento humano e tomada de decisão de forma simples e prática.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07090f",
+  "theme_color": "#07090f",
+  "orientation": "portrait-primary",
+  "lang": "pt-BR",
+  "categories": ["education", "lifestyle"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
